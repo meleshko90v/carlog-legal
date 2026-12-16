@@ -1,35 +1,59 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CarLog privacy policy</title>
-<style>body{margin:0;background:#f5f3fc;color:#1c1c32;font:17px/1.65 system-ui,sans-serif}article{max-width:850px;margin:auto;padding:40px 24px}h1,h2{line-height:1.2;color:#39217d}h2{margin-top:36px}p{overflow-wrap:anywhere}aside{padding:18px;background:#ffe2df;border:1px solid #a42622}</style>
-</head><body><article>
-<h1>CarLog privacy policy</h1>
-<p>Updated: 2026-11-16. App version: 1.0.0 (23).</p>
-<p>Publisher: Vasyl Meleshko</p>
-<p>Google Play developer name: JoKing</p>
-<p>Contact: getapexgo@gmail.com</p>
-<h2>Records stored on your device</h2>
-<p>CarLog stores information you enter, including vehicle make/model/year, VIN, odometer, maintenance descriptions, expenses, currencies, dates, reminder details, service/place links and preferences. These records are kept in a SQLite database in the app&#39;s private Android storage. Notification plans also use private app storage. CarLog does not read mileage from Bluetooth, OBD equipment or GPS.</p>
-<p>CarLog has no account service, advertising SDK, analytics backend or cloud-sync endpoint. Its release app does not request Android&#39;s INTERNET permission. Android services and other apps you choose can use their own network connections as described below.</p>
-<h2>Free version 1.0</h2>
-<p>All existing CarLog features are available free of charge in version 1.0. There are no advertisements, subscriptions, in-app purchases or payment integrations. CarLog does not process payment details. Any future change to data handling will require an updated privacy policy and applicable Google Play disclosures before that change is released.</p>
-<h2>Notifications</h2>
-<p>Android alarms and notification channels display reminders. Reminder titles and vehicle information may appear on the lock screen according to your Android settings. You can deny notifications, disable channels or revoke optional exact-alarm access. Android permissions, power management and device availability can affect delivery time.</p>
-<h2>Optional approximate location</h2>
-<p>CarLog asks for optional approximate location permission to show your current city. Denying permission does not prevent record keeping or reminder use. Location is requested while an app screen is visible, on launch/resume or when you request refresh. There is no continuous tracking or background location service.</p>
-<p>Android location and Geocoder services process the approximate fix to obtain a city. Depending on the device/provider, these system services may use a network backend under the provider&#39;s own privacy policy. Coordinates are transient within this lookup; CarLog does not write them to records, logs or backups, and does not send them to a CarLog server. A recent device fix may be reused for up to ten minutes. The city label is held in memory for no more than five minutes, and expires sooner when its fix is too old. Failed/denied lookups clear the label. A private flag avoids repeating the automatic permission request. You can retry or manage permission through Settings.</p>
-<p>Current device location is separate from the service/place you select for a record and the timezone used for reminders.</p>
-<h2>Places and Google Maps</h2>
-<p>Selecting a service/place in Google Maps is optional and user initiated. CarLog opens the Maps app or browser with your place text/search query or saved Maps link. Google processes that interaction under its own terms and privacy policy: https://policies.google.com/privacy . This feature does not require CarLog&#39;s location permission.</p>
-<p>If you share a place back to CarLog, only the text/link you share and confirm is stored with the record. A private draft preserves unfinished form inputs while Maps is open. It is cleared when the form closes, the place is consumed or a new request replaces it. Requests older than 24 hours are discarded at the next Maps interaction. An unassigned shared place stays locally until used or replaced.</p>
-<h2>Export and import</h2>
-<p>New user-facing exports are password-protected .carlog files containing your records and settings. The file uses ChaCha20-Poly1305 authenticated encryption with a 256-bit key, a fresh 32-byte random salt and 12-byte nonce, and PBKDF2-HMAC-SHA256 with 600,000 iterations to derive the key from your password. Encryption also authenticates the format header. The logical JSON file-size/record validation limits remain unchanged; encrypted transport adds an 80-byte header/tag overhead. Encryption protects the exported file, not the app&#39;s SQLite database or an unlocked device.</p>
-<p>Choose a strong password of 12–256 characters and keep it securely. CarLog does not persist, transmit or log backup passwords, and has no password-recovery service. Passwords and key material are used transiently in process memory; complete erasure of every runtime/keyboard memory copy cannot be guaranteed. CarLog cannot recover a forgotten password. Anyone who obtains both the backup and password can read the backup.</p>
-<p>Legacy unencrypted JSON v1/v2 backups remain importable after a warning. Existing JSON copies remain unencrypted; importing them does not encrypt or delete those external files. The current user interface does not offer unencrypted export.</p>
-<p>Android&#39;s system file picker lets you choose a destination or source. A Files/cloud document provider you select may upload, retain or share that file under its own policy. A provider receives the encrypted file for a new export, not its password; legacy files selected for import can contain plaintext personal data. CarLog cannot remove copies held by those providers or other people.</p>
-<p>New encrypted exports stream directly into encrypted private temporary files without creating a plaintext JSON export file. Import validates bounded records in a disposable private SQLite staging database. Encrypted data must reach authenticated end-of-file before the transaction replacing primary records can begin. A wrong password, corrupted file, cancelled prompt or failed validation does not authorise replacement of current records. Primary replacement remains transactional.</p>
-<p>Imported records and staging rows are not separately encrypted at rest by CarLog: they use Android&#39;s private app storage protection, like the primary SQLite database. Temporary files are removed where possible; interruption or cleanup failure can leave private staging/input files until Android clears cache or app storage is cleared. CarLog does not promise secure erasure from flash media. The app opts out of Android automatic backup/device transfer for private records and reminder state. Manual password-protected export is the supported backup method.</p>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CarLog privacy policy covering local records, Google sign-in, Premium subscriptions, location, backups, and deletion.">
+  <title>CarLog Privacy Policy</title>
+  <style>
+    :root{color-scheme:light}body{margin:0;background:#f5f3fc;color:#1c1c32;font:17px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+    main{max-width:900px;margin:auto;padding:36px 22px 64px}h1,h2,h3{line-height:1.25;color:#39217d}
+    h2{margin-top:2em}a{color:#39217d;overflow-wrap:anywhere}li{margin:.45em 0}
+  </style>
+</head>
+<body>
+<main>
+<h1>CarLog Privacy Policy</h1>
+<p><strong>Last updated:</strong> December 16, 2026<br><strong>App version covered:</strong> CarLog 1.0.0 (version code 26)<br><strong>Publisher:</strong> Vasyl Meleshko, operating as JoKing<br><strong>Contact:</strong> <a href="mailto:getapexgo@gmail.com">getapexgo@gmail.com</a></p>
+
+<p>This policy explains how CarLog handles information when you use its Android app. Core vehicle record keeping works locally and does not require an account. Optional Google sign-in and Premium features use Google, Firebase and CarLog's Premium backend.</p>
+
+<h2>Information stored on your device</h2>
+<p>CarLog stores the information you enter, such as vehicle make, model, year, VIN, odometer readings, maintenance details, expenses, currencies, dates, reminders, service or place details, preferences and receipt attachments. The database and attachment files are held in the app's private Android storage. CarLog does not upload your vehicle records or receipt files to its Premium backend. Android's private app storage is not separately encrypted by CarLog; protect your device and use an encrypted export for portable backups.</p>
+<p>CarLog does not read mileage from Bluetooth, OBD equipment or GPS. Local reminders use Android alarms and notifications. Reminder text may be visible on your lock screen according to your Android settings.</p>
+
+<h2>Google sign-in and Premium account</h2>
+<p>Signing in with Google is optional. When you choose it, Google Sign-In and Firebase Authentication process the authentication request. The Google profile supplied for federated sign-in may include your email address, name and profile-photo URL. CarLog uses the sign-in token to authenticate; Firebase Authentication may store the provider profile fields with your Firebase user account. CarLog does not download the profile photo as an image for its own storage.</p>
+<p>Firebase Authentication creates a user ID (UID) for the account. Firebase and Google may also process technical information needed to operate authentication, such as IP address, app and device information, user-agent data and Firebase installation identifiers. These providers process information under their own privacy terms and Firebase configuration.</p>
+<p>If you use Premium, the app sends a Firebase ID token to the CarLog Premium API over HTTPS for authentication. The backend verifies the token and uses the associated UID. It does not retain the Firebase ID token. For subscription verification, Google Play Billing provides purchase information and a purchase token. The backend sends the purchase token to the Google Play Developer API for verification; it stores subscription status, product and expiry information and a keyed hash used to associate purchase ownership, rather than retaining the raw purchase token. CarLog does not receive or store payment-card details. Google Play processes payments, renewals, cancellations and refunds under Google's terms and privacy policy.</p>
+<p>CarLog has no advertising SDK, advertising identifier integration, analytics SDK or crash-reporting SDK. Firebase Authentication and Google Play services may still collect technical information necessary to provide their services.</p>
+
+<h2>Approximate location and places</h2>
+<p>CarLog offers an optional “Determine my location” feature that uses Android's approximate location permission to show a city label. If you grant permission and request the feature, Android provides a recent approximate location and Android Geocoder resolves it to a city. There is no background or continuous location tracking. Coordinates are used transiently for this lookup, are not saved to CarLog records or backups, and are not sent to CarLog's backend. Android's location or Geocoder provider may process the coordinates using its own network service and privacy policy. You can deny or revoke the permission; other CarLog features continue to work.</p>
+<p>Choosing a service or place in Google Maps is a separate, optional action. CarLog opens Maps or a browser with the place text or link you selected. Google processes that interaction under its own <a href="https://policies.google.com/privacy">privacy policy</a>. If you share a place back to CarLog, only the text or link you choose to share is stored with the local record.</p>
+
+<h2>Backups and files</h2>
+<p>New user-created backups are password-protected .carlog files. CarLog uses ChaCha20-Poly1305 authenticated encryption and derives a 256-bit key using PBKDF2-HMAC-SHA256 with 600,000 iterations and a random salt. Choose a password of 8 to 256 characters. CarLog does not store, transmit or log your backup password and cannot recover it. Anyone with both the exported file and its password can read the backup.</p>
+<p>Older unencrypted JSON backups can still be imported after a warning; the current app does not create unencrypted exports. Protect any legacy copies because importing one does not encrypt, delete or recall the original file. Android's system file picker lets you choose where to read or save a backup. A cloud or document provider you choose may upload or retain the file under its own terms. CarLog cannot delete copies kept by those providers or other people.</p>
+<p>Android automatic backup and device transfer are disabled for CarLog's private records and reminder state. Manual export is the supported backup method. Temporary import files are held in private app storage and removed where possible; CarLog cannot guarantee secure erasure from flash storage.</p>
+
+<h2>Sharing and service providers</h2>
+<p>CarLog shares information with Google/Firebase to provide sign-in and authentication, with Google Play to process purchases, and with Google Play Developer API through its backend to verify subscriptions. The Premium backend runs on Google Cloud and processes account and subscription data to provide Premium. These services may process technical request data under their own service terms. CarLog does not sell personal information and does not use it for advertising.</p>
+<p>Data entered into CarLog's local vehicle, expense, service and receipt features stays on the device unless you choose to share or export it using another app or provider.</p>
+
 <h2>Retention and deletion</h2>
-<p>Records remain on your device until you delete them. You can delete individual entries, or delete a vehicle and its related records after confirmation. Android Settings &gt; Apps &gt; CarLog &gt; Storage &gt; Clear storage removes the app&#39;s private records and settings. Uninstalling removes private app storage under Android&#39;s normal behaviour.</p>
-<p>Exported backups are independent copies. Delete them separately in the Files/cloud-provider app, including its trash/history where applicable. Importing a backup does not delete external copies. CarLog has no online account or account-deletion endpoint.</p>
-<p>Keep your device and backup files protected. Contact the publisher above with questions about CarLog&#39;s handling of your information.</p>
-</article></body></html>
+<p>Local records remain on your device until you remove them, clear CarLog storage in Android settings, or uninstall the app. You can delete individual records in CarLog. Exported backups are separate files and must be removed separately from your device or chosen cloud/file provider.</p>
+<p>You can request deletion of your CarLog Premium account in the app under CarLog Premium → Delete Premium account. CarLog asks you to confirm and sign in with Google again. After the server verifies the request, it deletes the Firebase Authentication account and associated server-side Premium records, including subscription/entitlement records, token ownership links and audit records. This does not delete vehicles, expenses, service records, receipts or settings stored on your phone, and does not delete exported backups. See the separate <a href="account-deletion.html">CarLog Account Deletion page</a> for steps and the email request option.</p>
+<p>Deleting your CarLog account does not cancel a Google Play subscription. Cancel it separately in Google Play under Payments &amp; subscriptions → Subscriptions. Google may retain payment records under its own policies. If you cannot use the app, contact <a href="mailto:getapexgo@gmail.com">getapexgo@gmail.com</a> from the email address associated with your account so the request can be verified.</p>
+
+<h2>Security</h2>
+<p>CarLog uses HTTPS for its remote Premium API and Firebase/Google authentication and billing services use their platform connections. Local records are stored in Android private app storage. No method of storage or transmission is completely risk-free; keep your device secure and protect backup files and passwords.</p>
+
+<h2>Changes to this policy</h2>
+<p>We may update this policy when the app or its data practices change. The latest version and its effective date will be posted with the app's privacy materials.</p>
+
+<h2>Contact</h2>
+<p>Questions or account deletion requests: <a href="mailto:getapexgo@gmail.com">getapexgo@gmail.com</a>. Publisher: Vasyl Meleshko / JoKing.</p>
+</main>
+</body>
+</html>
